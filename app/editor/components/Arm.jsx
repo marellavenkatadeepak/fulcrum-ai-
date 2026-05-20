@@ -166,8 +166,9 @@ function Finger({ base = [0, 0, 0], yaw = 0, openZ = 0.08, curl = 0.35, lengths 
   );
 }
 
-export default function Arm({ position = [0, 0, 0], scale = 1.25 }) {
-  const vars = useActiveVars();
+export default function Arm({ position = [0, 0, 0], scale = 1.25, vars: customVars }) {
+  const storeVars = useActiveVars();
+  const vars = customVars || storeVars;
 
   const baseYaw = degToRad(clamp(num(vars, "Arm_Base_Yaw", 22), -180, 180));
   const shoulderPitch = degToRad(clamp(num(vars, "Arm_Shoulder_Pitch", 28), -70, 70));
