@@ -206,3 +206,5 @@ Nemotron Ultra's reasoning depth is essential for the Design Agent. It must simu
 All in a single streaming pass. Smaller models consistently leaked system instructions or generated wrong parameter names. Nemotron Ultra does it reliably every time.
 
 ---
+#   f u l c r u m - a i -  
+ 
