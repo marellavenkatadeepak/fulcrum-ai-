@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, animate } from "framer-motion";
 import { useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import { SignInButton, SignUpButton, UserButton, SignedIn, SignedOut } from "@clerk/nextjs";
@@ -39,6 +39,41 @@ export default function LandingPage() {
   const [windSpeed, setWindSpeed] = useState(25);
   const [shoulderAngle, setShoulderAngle] = useState(45);
   const [elbowAngle, setElbowAngle] = useState(-30);
+  const [isDemoRunning, setIsDemoRunning] = useState(false);
+
+  const runDemo = async () => {
+    if (isDemoRunning) return;
+    setIsDemoRunning(true);
+    
+    // 0-10s: Wind Turbine Demo
+    setActiveDemo('turbine');
+    setWindSpeed(25);
+    await animate(25, 90, { duration: 5, onUpdate: (v) => setWindSpeed(Math.round(v)) });
+    await new Promise(r => setTimeout(r, 2000));
+    await animate(90, 10, { duration: 3, onUpdate: (v) => setWindSpeed(Math.round(v)) });
+    
+    // 10-25s: Robot Arm Demo
+    setActiveDemo('arm');
+    setShoulderAngle(45);
+    setElbowAngle(-30);
+    
+    await Promise.all([
+      animate(45, -20, { duration: 3, ease: "easeInOut", onUpdate: (v) => setShoulderAngle(Math.round(v)) }),
+      animate(-30, 80, { duration: 3, ease: "easeInOut", onUpdate: (v) => setElbowAngle(Math.round(v)) })
+    ]);
+    
+    await Promise.all([
+      animate(-20, 60, { duration: 3, ease: "easeInOut", onUpdate: (v) => setShoulderAngle(Math.round(v)) }),
+      animate(80, -90, { duration: 3, ease: "easeInOut", onUpdate: (v) => setElbowAngle(Math.round(v)) })
+    ]);
+    
+    await Promise.all([
+      animate(60, 45, { duration: 2, ease: "easeInOut", onUpdate: (v) => setShoulderAngle(Math.round(v)) }),
+      animate(-90, -30, { duration: 2, ease: "easeInOut", onUpdate: (v) => setElbowAngle(Math.round(v)) })
+    ]);
+
+    setIsDemoRunning(false);
+  };
 
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -224,9 +259,19 @@ export default function LandingPage() {
               >
                 Robot Arm
               </button>
-              <div className="ml-auto flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] text-emerald-400 font-mono tracking-wider">LIVE</span>
+              <div className="ml-auto flex items-center gap-4">
+                <button 
+                  onClick={runDemo} 
+                  disabled={isDemoRunning}
+                  className={`flex items-center gap-1.5 px-3 py-1 text-xs rounded-full border transition-all ${isDemoRunning ? 'bg-indigo-500/20 border-indigo-500/30 text-indigo-300' : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 text-white/70'}`}
+                >
+                  <Video className="w-3 h-3" />
+                  {isDemoRunning ? 'Running Auto-Demo...' : 'Run 30s Auto-Demo'}
+                </button>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[10px] text-emerald-400 font-mono tracking-wider">LIVE</span>
+                </div>
               </div>
             </div>
 
