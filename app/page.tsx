@@ -134,7 +134,7 @@ export default function LandingPage() {
 
               {/* Continue with Google — center button */}
               <SignInButton mode="modal">
-                <button className="flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.06] border border-white/[0.12] hover:bg-white/[0.12] hover:border-white/[0.22] text-sm font-medium text-white transition-all duration-200 backdrop-blur-sm shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+                <button className="hidden md:flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.06] border border-white/[0.12] hover:bg-white/[0.12] hover:border-white/[0.22] text-sm font-medium text-white transition-all duration-200 backdrop-blur-sm shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
                   {/* Google 'G' SVG */}
                   <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -166,14 +166,14 @@ export default function LandingPage() {
           {/* Left Column - Text & CTA */}
           <motion.div
             style={{ opacity }}
-            className="text-left"
+            className="text-center lg:text-left"
           >
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 mx-auto lg:mx-0"
             >
               <Sparkles className="w-4 h-4 text-indigo-400" />
               <span className="text-sm text-white/70">AI-Powered Learning Platform</span>
@@ -194,7 +194,7 @@ export default function LandingPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 3, duration: 0.8 }}
-              className="text-lg text-white/50 max-w-xl mb-12"
+              className="text-lg text-white/50 max-w-xl mb-12 mx-auto lg:mx-0"
             >
               Type any physics topic. Watch AI generate notes, equations, and a live 3D simulation — then push parameters to their limits and see what breaks.
             </motion.p>
@@ -204,7 +204,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 3.5, duration: 0.5 }}
-              className="flex justify-start"
+              className="flex justify-center lg:justify-start"
             >
               <SignedOut>
                 <SignInButton mode="modal">
@@ -243,10 +243,10 @@ export default function LandingPage() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 3.2, duration: 0.8 }}
-            className="relative rounded-2xl bg-white/[0.04] ring-1 ring-white/10 overflow-hidden shadow-[0_0_80px_rgba(79,70,229,0.15)] h-[450px] flex flex-col mt-12 lg:mt-0"
+            className="relative rounded-2xl bg-white/[0.04] ring-1 ring-white/10 overflow-hidden shadow-[0_0_80px_rgba(79,70,229,0.15)] h-[400px] md:h-[450px] flex flex-col mt-12 lg:mt-0"
           >
             {/* Header / Tabs */}
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-black/40 backdrop-blur-md">
+            <div className="flex flex-wrap items-center gap-2 px-3 md:px-4 py-3 border-b border-white/10 bg-black/40 backdrop-blur-md">
               <button
                 onClick={() => setActiveDemo('turbine')}
                 className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${activeDemo === 'turbine' ? 'bg-indigo-500/20 text-indigo-300' : 'text-white/50 hover:text-white/80 hover:bg-white/5'}`}
@@ -259,7 +259,7 @@ export default function LandingPage() {
               >
                 Robot Arm
               </button>
-              <div className="ml-auto flex items-center gap-4">
+              <div className="ml-auto flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end mt-2 sm:mt-0">
                 <button 
                   onClick={runDemo} 
                   disabled={isDemoRunning}
@@ -268,7 +268,7 @@ export default function LandingPage() {
                   <Video className="w-3 h-3" />
                   {isDemoRunning ? 'Running Auto-Demo...' : 'Run 30s Auto-Demo'}
                 </button>
-                <div className="flex items-center gap-1.5">
+                <div className="hidden sm:flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="text-[10px] text-emerald-400 font-mono tracking-wider">LIVE</span>
                 </div>
@@ -565,13 +565,13 @@ export default function LandingPage() {
             </div>
 
             {/* Dashboard Content */}
-            <div className="relative p-4 min-h-[500px]">
+            <div className="relative p-3 md:p-4 min-h-[600px]">
               {/* Background gradients like real dashboard */}
               <div className="pointer-events-none absolute inset-0 opacity-[0.65]" style={{ background: "radial-gradient(800px 400px at 70% 20%, rgba(99,102,241,0.15), transparent 55%), radial-gradient(600px 350px at 20% 80%, rgba(16,185,129,0.12), transparent 58%)" }} />
 
-              <div className="relative grid grid-cols-[180px,1fr] gap-3 h-full">
+              <div className="relative flex flex-col md:grid md:grid-cols-[180px,1fr] gap-3 h-full">
                 {/* Journals Sidebar */}
-                <div className="rounded-2xl bg-white/[0.04] ring-1 ring-white/10 p-3 backdrop-blur-sm">
+                <div className="hidden md:block rounded-2xl bg-white/[0.04] ring-1 ring-white/10 p-3 backdrop-blur-sm">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="h-7 w-7 rounded-lg bg-white/10 flex items-center justify-center">
                       <div className="h-3 w-3 rounded-sm bg-gradient-to-br from-indigo-400 via-fuchsia-300 to-emerald-300" />
@@ -595,9 +595,9 @@ export default function LandingPage() {
                 </div>
 
                 {/* Main Content */}
-                <div className="grid grid-cols-12 gap-3">
+                <div className="flex flex-col md:grid md:grid-cols-12 gap-3">
                   {/* Left Column - Video + Editor */}
-                  <div className="col-span-7 flex flex-col gap-3">
+                  <div className="md:col-span-7 flex flex-col gap-3">
                     {/* Header */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -660,7 +660,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* Right Column - 3D Sandbox */}
-                  <div className="col-span-5 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 overflow-hidden flex flex-col">
+                  <div className="md:col-span-5 min-h-[250px] rounded-2xl bg-white/[0.04] ring-1 ring-white/10 overflow-hidden flex flex-col">
                     <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
                       <div className="text-[10px] font-semibold text-white/80">3D Sandbox</div>
                       <div className="text-[10px] text-white/40">Interactive</div>
