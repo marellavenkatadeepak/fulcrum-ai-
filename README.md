@@ -1,16 +1,18 @@
 # Fulcrum — AI Physics Sandbox
 
-> **Type any physics topic. Get an interactive 3D simulation you can physically break.**
-
-Fulcrum converts natural language into structured physics notes + a live parametric 3D simulation in seconds. Every simulation has real physics constraints baked in by AI. Push a parameter past its limit, watch it fail, read exactly why, and auto-fix back to optimal.
-
-Powered by NVIDIA Nemotron — demonstrating multi-agent orchestration, RAG, tool calling, and streaming inference with Nemotron Ultra and Nano.
-
----
+Explore a physics question through a 3D scene, adjustable parameters and generated notes. The editor includes examples for pendulums, projectiles, springs and orbital motion. The generation route supports NVIDIA and Groq providers.
 
 ## Demo
 
-![Fulcrum Demo](public/demo-preview.png)
+[Open the deployed app](https://fulcrum-ai-blond.vercel.app) · [Editor components](app/editor/components/) · [Generation pipeline](app/api/agent-pipeline/route.ts)
+
+Use the root Next.js project with Node.js 22 and npm. The separate `frontend/` directory has its own manifest. Set up development credentials for the authentication features you use. For local SQLite features, run `npx prisma db push` only against a fresh development database.
+
+### Check the editor
+
+Run `npm run build` at the root, then `npm run dev`. Open `/editor`, select a pendulum example and vary its length. Check that the scene updates. Try one explanation request separately to distinguish rendering issues from provider errors. Model access and quotas vary. Treat generated simulations as teaching aids and verify equations independently.
+
+This copy is maintained by Marella Venkata Deepak. Its initial import does not establish individual authorship of every component.
 
 **Try it:** Type `wind turbine`, `Newton's Cradle`, `rocket propulsion`, `water bottle`, or any physics topic.
 
@@ -112,15 +114,15 @@ User types topic
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Preet37/FulcrumPhysicsSandbox.git
-cd FulcrumPhysicsSandbox
+git clone https://github.com/marellavenkatadeepak/fulcrum-ai-.git
+cd fulcrum-ai-
 npm install
 ```
 
 ### 2. Set up environment variables
 
 ```bash
-cp env.example .env.local
+# Create .env.local in the repository root using the settings below.
 ```
 
 Fill in `.env.local`:
@@ -206,6 +208,3 @@ Nemotron Ultra's reasoning depth is essential for the Design Agent. It must simu
 All in a single streaming pass. Smaller models consistently leaked system instructions or generated wrong parameter names. Nemotron Ultra does it reliably every time.
 
 ---
-#   f u l c r u m - a i - 
- 
- 
